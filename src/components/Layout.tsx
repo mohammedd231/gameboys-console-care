@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ShoppingCart, MessageCircle, Menu, X } from "lucide-react";
+import { ShoppingCart, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { whatsappLink, productImage, type Product } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
@@ -11,6 +11,29 @@ const nav = [
   { to: "/maintenance", label: "Maintenance" },
   { to: "/contact", label: "Contact" },
 ] as const;
+
+/** Light / dark switch. Choice is remembered; light is the default. */
+function ThemeToggle({ className = "", withLabel = false }: { className?: string; withLabel?: boolean }) {
+  const { t } = useI18n();
+  const [dark, setDark] = useState(false);
+  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("gb-theme", next ? "dark" : "light");
+    } catch {}
+  };
+  const label = dark ? t("Light mode") : t("Dark mode");
+  const base = withLabel ? "" : "h-11 w-11 place-items-center rounded-full border bg-card/90 text-foreground shadow-sm backdrop-blur hover:bg-card";
+  return (
+    <button onClick={toggle} aria-label={label} title={label} className={`${base} ${className}`}>
+      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {withLabel && label}
+    </button>
+  );
+}
 
 export function Header() {
   const { count } = useCart();
@@ -23,20 +46,20 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const link = "font-display uppercase tracking-wide text-white/80 transition-colors hover:text-white [text-shadow:0_1px_6px_rgba(0,0,0,.7)]";
-  const active = { className: "!text-white border-b-2 border-primary" };
+  const link = "font-display uppercase tracking-wide text-foreground/70 transition-colors hover:text-foreground dark:text-white/80 dark:hover:text-white dark:[text-shadow:0_1px_6px_rgba(0,0,0,.7)]";
+  const active = { className: "!text-foreground dark:!text-white border-b-2 border-primary" };
   return (
     // h-0 sticky shell: the bar floats over the page (transparent) instead of pushing content down.
     <header className="sticky top-0 z-40 h-0">
       <div
         className={`absolute inset-x-0 top-0 transition-colors duration-300 ${
-          scrolled || open ? "bg-[#0b1020]/80 backdrop-blur-md" : "bg-transparent"
+          scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "bg-transparent"
         }`}
       >
         <div className="relative mx-auto max-w-6xl px-4 pb-2 pt-3 md:flex md:items-center md:gap-6 md:pb-3">
           <button
             onClick={() => setOpen((v) => !v)}
-            className="absolute start-4 top-4 rounded-full bg-white/15 p-3 backdrop-blur hover:bg-white/25 md:hidden"
+            className="absolute start-4 top-4 rounded-full border bg-card/90 text-foreground shadow-sm backdrop-blur hover:bg-card p-3 md:hidden"
             aria-label={open ? t("Close menu") : t("Open menu")}
             aria-expanded={open}
           >
@@ -47,12 +70,12 @@ export function Header() {
           </Link>
           <button
             onClick={toggle}
-            className="absolute end-[4.5rem] top-[1.1rem] rounded-full bg-white/15 px-4 py-3 text-xs font-bold backdrop-blur hover:bg-white/25 md:static md:order-3"
+            className="absolute end-[4.5rem] top-[1.1rem] rounded-full border bg-card/90 text-foreground shadow-sm backdrop-blur hover:bg-card px-4 py-3 text-xs font-bold md:static md:order-4"
             aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
           >
             {lang === "ar" ? "EN" : "عربي"}
           </button>
-          <Link to="/cart" className="absolute end-4 top-4 rounded-full bg-white/15 p-3 backdrop-blur hover:bg-white/25 md:static md:order-4" aria-label={t("Cart")}>
+          <Link to="/cart" className="absolute end-4 top-4 rounded-full border bg-card/90 text-foreground shadow-sm backdrop-blur hover:bg-card p-3 md:static md:order-5" aria-label={t("Cart")}>
             <ShoppingCart className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -end-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
@@ -60,6 +83,7 @@ export function Header() {
               </span>
             )}
           </Link>
+          <ThemeToggle className="hidden md:grid md:order-3" />
           <nav className="hidden justify-center gap-10 text-sm md:order-2 md:flex md:flex-1">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className={link} activeProps={active} activeOptions={{ exact: true }}>
@@ -69,7 +93,7 @@ export function Header() {
           </nav>
         </div>
         {open && (
-          <nav className="flex flex-col items-center gap-1 border-t border-white/10 pb-4 pt-2 md:hidden">
+          <nav className="flex flex-col items-center gap-1 border-t pb-4 pt-2 md:hidden">
             {nav.map((n) => (
               <Link
                 key={n.to}
@@ -82,6 +106,7 @@ export function Header() {
                 {t(n.label)}
               </Link>
             ))}
+            <ThemeToggle withLabel className="mt-1 flex items-center gap-2 rounded-full border px-5 py-2 text-sm" />
           </nav>
         )}
       </div>

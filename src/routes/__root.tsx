@@ -62,6 +62,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Runs before first paint so the saved theme/language shows without a flash.
+    scripts: [
+      {
+        children:
+          "try{var d=document.documentElement;if(localStorage.getItem('gb-theme')==='dark')d.classList.add('dark');if(localStorage.getItem('gb-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}",
+      },
+    ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

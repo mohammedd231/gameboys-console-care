@@ -67,6 +67,7 @@ const AR: Record<string, string> = {
   "Software & updates": "برامج وتحديثات", "System errors, safe mode, storage upgrades.": "أخطاء النظام، الوضع الآمن، ترقية التخزين.",
   "Power & overheating": "الطاقة والسخونة", "Won't turn on, shuts down, blue light of death.": "لا يعمل، ينطفئ، الضوء الأزرق.",
   "Other": "أخرى", Controller: "ذراع تحكم",
+  "Dark mode": "الوضع الداكن", "Light mode": "الوضع الفاتح",
   // misc
   "Game over — page not found": "انتهت اللعبة — الصفحة غير موجودة", "Go home": "الرئيسية",
   // governorates

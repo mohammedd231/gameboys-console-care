@@ -37,30 +37,61 @@
 
 :root {
   --radius: 0.75rem;
+  /* Light theme (default) */
+  --background: oklch(0.975 0.005 260);
+  --foreground: oklch(0.2 0.05 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.05 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.05 265);
+  --primary: oklch(0.57 0.22 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.012 265);
+  --secondary-foreground: oklch(0.25 0.05 265);
+  --muted: oklch(0.95 0.01 265);
+  --muted-foreground: oklch(0.48 0.04 265);
+  --accent: oklch(0.5 0.2 262);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --whatsapp: oklch(0.6 0.17 150);
+  --logo-bg: oklch(0.97 0 0);
+  --border: oklch(0.9 0.012 265);
+  --input: oklch(0.9 0.012 265);
+  --ring: oklch(0.5 0.2 262);
+  --gradient-hero: linear-gradient(90deg, oklch(0.975 0.005 260) 0%, oklch(0.975 0.005 260 / 0.94) 38%, oklch(0.975 0.005 260 / 0.35) 62%, transparent 100%);
+  --glow-red: 0 10px 30px -10px oklch(0.57 0.22 27 / 0.55);
+  --glow-blue: 0 10px 30px -12px oklch(0.5 0.2 262 / 0.45);
+}
+
+/* Dark theme */
+.dark {
   --background: oklch(0.15 0.03 265);
   --foreground: oklch(0.97 0.01 260);
   --card: oklch(0.22 0.05 265);
   --card-foreground: oklch(0.97 0.01 260);
   --popover: oklch(0.22 0.05 265);
   --popover-foreground: oklch(0.97 0.01 260);
-  --primary: oklch(0.57 0.22 27);
-  --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.29 0.06 265);
   --secondary-foreground: oklch(0.97 0.01 260);
   --muted: oklch(0.25 0.05 265);
   --muted-foreground: oklch(0.72 0.03 260);
   --accent: oklch(0.6 0.2 260);
-  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.6 0.22 27);
-  --destructive-foreground: oklch(0.99 0 0);
   --whatsapp: oklch(0.7 0.17 150);
-  --logo-bg: oklch(0.97 0 0);
   --border: oklch(0.32 0.06 265);
   --input: oklch(0.32 0.06 265);
   --ring: oklch(0.6 0.2 260);
   --gradient-hero: linear-gradient(90deg, oklch(0.15 0.03 265) 0%, oklch(0.15 0.03 265 / 0.85) 40%, transparent 100%);
   --glow-red: 0 10px 40px -10px oklch(0.57 0.22 27 / 0.7);
   --glow-blue: 0 10px 40px -12px oklch(0.6 0.2 260 / 0.6);
+}
+
+/* On phones the hero text spans the whole photo, so keep the fade strong in light mode */
+@media (max-width: 767px) {
+  :root:not(.dark) {
+    --gradient-hero: linear-gradient(90deg, oklch(0.975 0.005 260 / 0.96) 0%, oklch(0.975 0.005 260 / 0.88) 55%, oklch(0.975 0.005 260 / 0.55) 100%);
+  }
 }
 
 @utility font-display {
