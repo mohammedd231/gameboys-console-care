@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CATEGORIES, type Category } from "@/lib/shop";
 import { useProducts } from "@/lib/cart";
 import { ProductCard } from "@/components/Layout";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): { category?: Category | undefined } => ({
@@ -21,16 +22,17 @@ export const Route = createFileRoute("/shop")({
 function Shop() {
   const { category } = Route.useSearch();
   const PRODUCTS = useProducts();
+  const { t } = useI18n();
   const list = category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS;
   const chip = (active: boolean) =>
     `rounded-full border px-5 py-2 font-display text-sm uppercase ${active ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary"}`;
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-4xl uppercase">Shop</h1>
+      <h1 className="text-4xl uppercase">{t("Shop")}</h1>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link to="/shop" search={{}} className={chip(!category)}>All</Link>
+        <Link to="/shop" search={{}} className={chip(!category)}>{t("All")}</Link>
         {CATEGORIES.map((c) => (
-          <Link key={c} to="/shop" search={{ category: c }} className={chip(category === c)}>{c}</Link>
+          <Link key={c} to="/shop" search={{ category: c }} className={chip(category === c)}>{t(c)}</Link>
         ))}
       </div>
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

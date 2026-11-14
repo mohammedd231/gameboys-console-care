@@ -106,3 +106,24 @@
     font-family: var(--font-display);
   }
 }
+
+/* ---- Arabic / RTL ---- */
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .font-display,
+html[lang="ar"] .btn,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: "Cairo", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+/* wide letter-spacing breaks Arabic letter joining */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .bg-hero-fade {
+  transform: scaleX(-1);
+}

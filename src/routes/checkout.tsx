@@ -2,7 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { checkoutSchema } from "@/lib/orders";
-import { GOVERNORATES, SHIPPING_FEE, formatPrice } from "@/lib/shop";
+import { GOVERNORATES, SHIPPING_FEE } from "@/lib/shop";
+import { useI18n } from "@/lib/i18n";
 import { getPaymentOptions, placeOrder } from "@/lib/shop-api";
 
 export const Route = createFileRoute("/checkout")({
@@ -21,11 +22,12 @@ const EMPTY: Form = { name: "", phone: "", email: "", governorate: "", address: 
 const input = "mt-1 w-full rounded-lg border bg-background px-4 py-3 outline-none focus:border-ring";
 
 function Field({ label, error, children }: { label: string; error: string | undefined; children: ReactNode }) {
+  const { t } = useI18n();
   return (
     <label className="block">
-      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-sm text-muted-foreground">{t(label)}</span>
       {children}
-      {error && <span className="mt-1 block text-sm text-destructive">{error}</span>}
+      {error && <span className="mt-1 block text-sm text-destructive">{t(error)}</span>}
     </label>
   );
 }
@@ -33,6 +35,7 @@ function Field({ label, error, children }: { label: string; error: string | unde
 function Checkout() {
   const { card } = Route.useLoaderData();
   const { lines, total, clear } = useCart();
+  const { t, price } = useI18n();
   const navigate = useNavigate();
   const [form, setForm] = useState<Form>(EMPTY);
   const [payment, setPayment] = useState<"cod" | "card">("cod");
@@ -46,8 +49,8 @@ function Checkout() {
   if (!lines.length)
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
-        <h1 className="text-3xl uppercase">Your cart is empty</h1>
-        <Link to="/shop" className="btn mt-6 bg-primary text-primary-foreground">Go shopping</Link>
+        <h1 className="text-3xl uppercase">{t("Your cart is empty")}</h1>
+        <Link to="/shop" className="btn mt-6 bg-primary text-primary-foreground">{t("Go shopping")}</Link>
       </div>
     );
 
@@ -83,7 +86,7 @@ function Checkout() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-4xl uppercase">Checkout</h1>
+      <h1 className="text-4xl uppercase">{t("Checkout")}</h1>
       <div className="mt-8 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div className="space-y-4">
           <Field label="Full name" error={errors["name"]}>
@@ -97,8 +100,8 @@ function Checkout() {
           </Field>
           <Field label="Governorate" error={errors["governorate"]}>
             <select className={input} value={form.governorate} onChange={set("governorate")}>
-              <option value="">Choose…</option>
-              {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
+              <option value="">{t("Choose…")}</option>
+              {GOVERNORATES.map((g) => <option key={g} value={g}>{t(g)}</option>)}
             </select>
           </Field>
           <Field label="Full address (street, building, floor, landmark)" error={errors["address"]}>
@@ -109,18 +112,18 @@ function Checkout() {
           </Field>
 
           <fieldset className="pt-2">
-            <legend className="text-sm text-muted-foreground">Payment</legend>
+            <legend className="text-sm text-muted-foreground">{t("Payment")}</legend>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               <label className={`cursor-pointer rounded-xl border p-4 ${payment === "cod" ? "border-primary bg-card" : ""}`}>
                 <input type="radio" name="payment" className="sr-only" checked={payment === "cod"} onChange={() => setPayment("cod")} />
-                <span className="font-display">Cash on delivery</span>
-                <span className="mt-1 block text-sm text-muted-foreground">Pay the courier. We call or message you to confirm first.</span>
+                <span className="font-display">{t("Cash on delivery")}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{t("Pay the courier. We call or message you to confirm first.")}</span>
               </label>
               {card && (
                 <label className={`cursor-pointer rounded-xl border p-4 ${payment === "card" ? "border-primary bg-card" : ""}`}>
                   <input type="radio" name="payment" className="sr-only" checked={payment === "card"} onChange={() => setPayment("card")} />
-                  <span className="font-display">Card or mobile wallet</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">Pay now on Paymob's secure page.</span>
+                  <span className="font-display">{t("Card or mobile wallet")}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{t("Pay now on Paymob's secure page.")}</span>
                 </label>
               )}
             </div>
@@ -128,23 +131,23 @@ function Checkout() {
         </div>
 
         <aside className="h-fit rounded-xl border bg-card p-5">
-          <h2 className="text-lg uppercase">Your order</h2>
+          <h2 className="text-lg uppercase">{t("Your order")}</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {lines.map((l) => (
               <li key={l.id} className="flex justify-between gap-3">
-                <span>{l.qty} × {l.product.name}</span>
-                <span className="shrink-0">{formatPrice(l.qty * l.product.price)}</span>
+                <span>{l.qty} × {t(l.product.name)}</span>
+                <span className="shrink-0">{price(l.qty * l.product.price)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-4 space-y-1 border-t pt-4 text-sm">
-            <p className="flex justify-between"><span className="text-muted-foreground">Subtotal</span>{formatPrice(total)}</p>
-            <p className="flex justify-between"><span className="text-muted-foreground">Shipping</span>{SHIPPING_FEE ? formatPrice(SHIPPING_FEE) : "Free"}</p>
-            <p className="flex justify-between pt-2 font-display text-lg"><span>Total</span><span className="text-primary">{formatPrice(total + SHIPPING_FEE)}</span></p>
+            <p className="flex justify-between"><span className="text-muted-foreground">{t("Subtotal")}</span>{price(total)}</p>
+            <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{SHIPPING_FEE ? price(SHIPPING_FEE) : t("Free")}</p>
+            <p className="flex justify-between pt-2 font-display text-lg"><span>{t("Total")}</span><span className="text-primary">{price(total + SHIPPING_FEE)}</span></p>
           </div>
-          {failure && <p className="mt-4 text-sm text-destructive">{failure}</p>}
+          {failure && <p className="mt-4 text-sm text-destructive">{t(failure)}</p>}
           <button onClick={submit} disabled={busy} className="btn mt-5 w-full bg-primary py-4 text-primary-foreground disabled:opacity-60">
-            {busy ? "Placing order…" : payment === "card" ? "Continue to payment" : "Place order"}
+            {busy ? t("Placing order…") : payment === "card" ? t("Continue to payment") : t("Place order")}
           </button>
         </aside>
       </div>

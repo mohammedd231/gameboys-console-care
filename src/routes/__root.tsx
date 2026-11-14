@@ -14,7 +14,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
-import { Header, Footer } from "@/components/Layout";
+import { Header, Footer, WhatsAppFab } from "@/components/Layout";
+import { LangProvider } from "@/lib/i18n";
 import { getProducts } from "@/lib/shop-api";
 
 function NotFoundComponent() {
@@ -64,7 +65,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Hind:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cairo:wght@400;600;800&family=Hind:wght@400;500;600&display=swap" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
@@ -79,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -97,13 +98,16 @@ function RootComponent() {
   const isHome = useRouterState({ select: (s) => s.location.pathname === "/" });
   return (
     <QueryClientProvider client={queryClient}>
+      <LangProvider>
       <CartProvider products={products}>
         <Header />
         <main className={isHome ? "" : "pt-36 md:pt-48"}>
           <Outlet />
         </main>
         <Footer />
+        <WhatsAppFab />
       </CartProvider>
+      </LangProvider>
     </QueryClientProvider>
   );
 }
