@@ -1,4 +1,7 @@
 import hero from "@/assets/hero.jpg";
+import heroAr from "@/assets/hero-ar.webp";
+import heroEn from "@/assets/hero-en.webp";
+import heroMob from "@/assets/hero-mob.webp";
 import controller from "@/assets/controller.jpg";
 import accessories from "@/assets/accessories.jpg";
 import repair from "@/assets/repair.jpg";
@@ -70,3 +73,6 @@ export const SERVICES = [
 
 export const repairImage = repair;
 export const heroImage = hero;
+export const heroImageAr = heroAr;
+export const heroImageEn = heroEn;
+export const heroImageMobile = heroMob;

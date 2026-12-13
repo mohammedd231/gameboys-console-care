@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wrench, Truck, ShieldCheck } from "lucide-react";
-import { CATEGORIES, heroImage, repairImage } from "@/lib/shop";
+import { CATEGORIES, heroImageAr, heroImageEn, heroImageMobile, repairImage } from "@/lib/shop";
 import { useProducts } from "@/lib/cart";
 import { ProductCard } from "@/components/Layout";
 import { useI18n } from "@/lib/i18n";
@@ -19,21 +19,36 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const PRODUCTS = useProducts();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const ar = lang === "ar";
   return (
     <>
-      <section className="relative flex min-h-[min(56vw,100svh)] items-center overflow-hidden">
-        <img src={heroImage} alt="Game console with controllers in red and blue light" width={1600} height={912} className="absolute inset-x-0 bottom-0 top-36 h-[calc(100%-9rem)] w-full object-cover object-[40%_top] md:inset-0 md:top-0 md:h-full md:object-top" />
-        <div className="absolute inset-0 bg-hero-fade" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 pb-28 pt-60 md:pb-24 md:pt-40">
-          <p className="font-display text-sm uppercase tracking-widest text-accent">{t("Since 1992")}</p>
-          <h1 className="mt-3 max-w-xl text-5xl uppercase leading-none md:text-7xl">
-            {t("Level up")} <span className="text-primary">{t("your game")}</span>
+      <section className="relative overflow-hidden bg-[#0b0f2a] [container-type:inline-size]">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={heroImageMobile} />
+          <img
+            src={ar ? heroImageAr : heroImageEn}
+            alt="GameBoys — consoles, games and repairs since 1992"
+            width={2000}
+            height={1125}
+            className="block h-auto w-full max-md:aspect-[1000/2226] max-md:object-cover max-md:object-top md:aspect-video md:object-cover"
+          />
+        </picture>
+        {/* Mobile: text sits in the empty top part of the picture. Desktop: under the logo, on the picture's empty side. */}
+        <div
+          className={`absolute inset-x-0 top-[29vw] px-[7vw] text-center text-white [text-shadow:0_2px_14px_rgba(0,0,0,.55)] md:top-[24.5cqw] md:w-[21.5cqw] md:px-0 ${
+            ar ? "md:inset-x-auto md:right-[4.6cqw] md:text-right" : "md:inset-x-auto md:left-[6cqw] md:text-left"
+          }`}
+        >
+          <h1 className="text-[9.5vw] uppercase leading-[1.15] md:text-[2.7cqw]">
+            {t("Level up")} <span className="block text-[#ff5a4d]">{t("your game")}</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg text-muted-foreground">{t("PS5, PS4, Xbox, accessories and expert repairs — all in one shop.")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/shop" className="btn bg-primary text-primary-foreground shadow-glow-red">{t("Shop now")}</Link>
-            <Link to="/maintenance" className="btn border border-accent bg-background/40 text-foreground">{t("Book a repair")}</Link>
+          <p className="mt-[2.5vw] text-[3.9vw] leading-relaxed text-white/95 md:mt-[1.1cqw] md:text-[1.12cqw] md:leading-[1.65]">
+            {t("PS5, PS4, Xbox, accessories and expert repairs — all in one shop.")}
+          </p>
+          <div className="mt-[4vw] flex flex-wrap justify-center gap-[2.5vw] md:mt-[1.6cqw] md:justify-start md:gap-[.7cqw]">
+            <Link to="/shop" className="btn bg-primary text-primary-foreground shadow-glow-red max-md:!px-[5vw] max-md:!py-[2.8vw] max-md:!text-[3.4vw] md:!px-[1.5cqw] md:!py-[.75cqw] md:!text-[1.02cqw]">{t("Shop now")}</Link>
+            <Link to="/maintenance" className="btn border border-accent bg-[rgba(10,14,40,.45)] text-white max-md:!px-[5vw] max-md:!py-[2.8vw] max-md:!text-[3.4vw] md:!px-[1.5cqw] md:!py-[.75cqw] md:!text-[1.02cqw]">{t("Book a repair")}</Link>
           </div>
         </div>
       </section>

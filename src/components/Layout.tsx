@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShoppingCart, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
@@ -40,14 +40,17 @@ export function Header() {
   const { t, lang, toggle } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+  // On the home page the hero picture already contains the logo, so on desktop hide the bar logo and show white links until the page is scrolled.
+  const onHero = pathname === "/" && !scrolled && !open;
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const link = "font-display uppercase tracking-wide text-foreground/70 transition-colors hover:text-foreground dark:text-white/80 dark:hover:text-white dark:[text-shadow:0_1px_6px_rgba(0,0,0,.7)]";
-  const active = { className: "!text-foreground dark:!text-white border-b-2 border-primary" };
+  const link = `font-display uppercase tracking-wide text-foreground/70 transition-colors hover:text-foreground dark:text-white/80 dark:hover:text-white dark:[text-shadow:0_1px_6px_rgba(0,0,0,.7)] ${onHero ? "md:text-white/90 md:hover:text-white md:[text-shadow:0_1px_6px_rgba(0,0,0,.7)]" : ""}`;
+  const active = { className: `!text-foreground dark:!text-white border-b-2 border-primary ${onHero ? "md:!text-white" : ""}` };
   return (
     // h-0 sticky shell: the bar floats over the page (transparent) instead of pushing content down.
     <header className="sticky top-0 z-40 h-0">
@@ -66,7 +69,7 @@ export function Header() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <Link to="/" className="mx-auto flex w-fit justify-center md:order-1 md:mx-0 md:justify-start" aria-label="GameBoys home" onClick={() => setOpen(false)}>
-            <img src="/gameboys-logo.png" alt="GameBoys — since 1992" className="h-16 w-auto drop-shadow-lg md:h-24" />
+            <img src="/gameboys-logo.png" alt="GameBoys — since 1992" className={`h-16 w-auto drop-shadow-lg md:h-24 ${onHero ? "md:pointer-events-none md:opacity-0" : ""}`} />
           </Link>
           <button
             onClick={toggle}

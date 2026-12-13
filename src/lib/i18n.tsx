@@ -13,7 +13,7 @@ const AR: Record<string, string> = {
   "Visit us": "زورونا", "Roxy, Cairo": "روكسي، القاهرة", "Order on WhatsApp": "اطلب عبر واتساب",
   "Chat with us on WhatsApp": "تواصل معنا عبر واتساب",
   // hero / home
-  "Since 1992": "منذ 1992", "Level up": "ارتقِ بـ", "your game": "لعبتك",
+  "Since 1992": "منذ 1992", "Level up": "ارتقِ", "your game": "بلعبتك",
   "PS5, PS4, Xbox, accessories and expert repairs — all in one shop.": "بلايستيشن 5 و4 وإكس بوكس وإكسسوارات وصيانة احترافية — كل شيء في مكان واحد.",
   "Shop now": "تسوق الآن", "Book a repair": "احجز صيانة",
   "Trusted since 1992": "موثوق منذ 1992", "Over 30 years serving gamers.": "أكثر من 30 عامًا في خدمة اللاعبين.",
