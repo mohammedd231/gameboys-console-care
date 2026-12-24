@@ -51,7 +51,7 @@ function Cart() {
         <p className="font-display text-2xl">{t("Total:")} <span className="text-primary">{price(total)}</span></p>
       </div>
       <Link to="/checkout" className="btn mt-6 w-full bg-primary py-4 text-primary-foreground">
-        {t("Checkout")}
+        {t("Proceed")}
       </Link>
       <a href={orderLink()} target="_blank" rel="noreferrer" className="btn mt-3 w-full border bg-secondary py-4 text-secondary-foreground">
         <MessageCircle className="h-5 w-5" /> {t("Or order on WhatsApp")}

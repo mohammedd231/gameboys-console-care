@@ -26,7 +26,7 @@ const AR: Record<string, string> = {
   // categories / shop
   All: "الكل", Handhelds: "أجهزة محمولة", Accessories: "إكسسوارات", Games: "ألعاب", Xbox: "إكس بوكس", Add: "أضف", "New Year Sale": "عروض رأس السنة", "on everything except consoles": "على كل حاجة ماعدا الأجهزة", until: "لحد", "Shop the sale": "تسوق العروض",
   "On controllers, games and accessories. Consoles at their usual price.": "على الدراعات والألعاب والإكسسوارات. الأجهزة بسعرها العادي.",
-  "Ask for price": "اسأل عن السعر", "Send order on WhatsApp": "ابعت الطلب على واتساب", "We confirm your order on WhatsApp. Pay cash on delivery.": "هنأكد معاك الطلب على واتساب. الدفع كاش عند الاستلام.", Ask: "اسأل",
+  Proceed: "متابعة", "Ask for price": "اسأل عن السعر", "Send order on WhatsApp": "ابعت الطلب على واتساب", "We confirm your order on WhatsApp. Pay cash on delivery.": "هنأكد معاك الطلب على واتساب. الدفع كاش عند الاستلام.", Ask: "اسأل",
   "Hot": "الأكثر طلبًا", "Used – checked": "مستعمل – مفحوص",
   // cart
   "Your cart is empty": "سلتك فارغة", "Go shopping": "تسوق الآن", Less: "أقل", More: "أكثر", Remove: "حذف",
