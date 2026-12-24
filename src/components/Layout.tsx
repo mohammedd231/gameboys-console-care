@@ -42,9 +42,9 @@ export function SaleBar() {
   useEffect(() => setOn(saleActive()), []);
   if (!on) return null;
   return (
-    <div className="relative z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-[#d71f2f] to-[#ff5a4d] px-3 py-2 text-center text-xs font-bold text-white md:text-sm">
+    <div className="relative z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-[#d71f2f] to-[#ff5a4d] px-3 py-3 text-center text-sm font-bold text-white md:py-3.5 md:text-lg">
       <span className="font-display uppercase">✦ {t("New Year Sale")}</span>
-      <span className="rounded-full bg-white px-3 py-0.5 text-[#d71f2f]">-{SALE_PERCENT}%</span>
+      <span className="rounded-full bg-white px-3.5 py-0.5 text-base text-[#d71f2f] md:text-xl">-{SALE_PERCENT}%</span>
       <span>{t("on everything except consoles")} · {t("until")} {new Date(SALE_ENDS).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Cairo" })}</span>
     </div>
   );
@@ -68,7 +68,7 @@ export function Header() {
   const active = { className: `!text-foreground dark:!text-white border-b-2 border-primary ${onHero ? "md:!text-white" : ""}` };
   return (
     // h-0 sticky shell: the bar floats over the page (transparent) instead of pushing content down.
-    <header className="sticky top-0 z-40 h-0">
+    <header className="relative z-40 h-0">
       <div
         className={`absolute inset-x-0 top-0 transition-colors duration-300 ${
           scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "bg-transparent"

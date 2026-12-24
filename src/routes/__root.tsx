@@ -107,8 +107,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LangProvider>
       <CartProvider products={products}>
-        <SaleBar />
-        <Header />
+        <div className="sticky top-0 z-40">
+          <SaleBar />
+          <Header />
+        </div>
         <main className={isHome ? "" : "pt-36 md:pt-48"}>
           <Outlet />
         </main>
