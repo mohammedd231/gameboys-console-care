@@ -44,7 +44,7 @@ export function SaleBar() {
     <div className="relative z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-[#d71f2f] to-[#ff5a4d] px-3 py-2 text-center text-xs font-bold text-white md:text-sm">
       <span className="font-display uppercase">✦ {t("New Year Sale")}</span>
       <span className="rounded-full bg-white px-3 py-0.5 text-[#d71f2f]">-{SALE_PERCENT}%</span>
-      <span>{t("on everything except consoles")} · {t("until")} {new Date(SALE_ENDS).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+      <span>{t("on everything except consoles")} · {t("until")} {new Date(SALE_ENDS).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Cairo" })}</span>
     </div>
   );
 }
