@@ -1,6 +1,6 @@
 // Tiny i18n: English text is the key, Arabic is looked up in AR (missing = shows English).
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { CURRENCY } from "./shop";
+import { CURRENCY, displayName } from "./shop";
 
 export type Lang = "en" | "ar";
 const KEY = "gb-lang";
@@ -81,7 +81,7 @@ const AR: Record<string, string> = {
   // product names (sample catalog)
   "PlayStation 5 Console (Disc)": "جهاز بلايستيشن 5 (بقارئ أسطوانات)", "PlayStation 5 Digital Edition": "بلايستيشن 5 النسخة الرقمية",
   "DualSense Wireless Controller": "ذراع تحكم DualSense لاسلكي", "PlayStation 4 Slim 1TB": "بلايستيشن 4 سليم 1 تيرا",
-  "DualShock 4 Controller": "ذراع تحكم DualShock 4", "Xbox Series X": "إكس بوكس سيريس إكس", "Xbox Series S": "إكس بوكس سيريس إس",
+  "PS5 Controller": "ذراع تحكم PS5", "PS4 Controller": "ذراع تحكم PS4", "DualShock 4 Controller": "ذراع تحكم DualShock 4", "Xbox Series X": "إكس بوكس سيريس إكس", "Xbox Series S": "إكس بوكس سيريس إس",
   "Xbox Wireless Controller": "ذراع تحكم إكس بوكس لاسلكي", "Gaming Headset": "سماعة ألعاب", "Dual Controller Charging Dock": "قاعدة شحن لذراعين",
   "HDMI 2.1 Cable": "كابل HDMI 2.1",
 };
@@ -96,7 +96,7 @@ export function arabicOrderMessage(
   const egp = (n: number) => `${n.toLocaleString("en-US")} ج.م`;
   return (
     `أهلاً جيم بويز! عايز أطلب:\n` +
-    lines.map((l) => `• ${l.qty} × ${l.product.name} — ${egp(l.qty * l.product.price)}`).join("\n") +
+    lines.map((l) => `• ${l.qty} × ${displayName(l.product).title}${displayName(l.product).sub ? ` (${displayName(l.product).sub})` : ""} — ${egp(l.qty * l.product.price)}`).join("\n") +
     `\n\nالمجموع: ${egp(total)}` +
     `\nالشحن: ${shipping ? egp(shipping) : "لم يحدد بعد"}` +
     `\nالإجمالي: ${egp(total + shipping)}` +

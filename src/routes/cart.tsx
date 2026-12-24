@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { productImage } from "@/lib/shop";
+import { productImage, displayName } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/cart")({
@@ -35,7 +35,8 @@ function Cart() {
             <img src={productImage(l.product)} alt={t(l.product.name)} className="aspect-square w-28 shrink-0 rounded-xl object-cover sm:w-36 md:w-48" />
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-display text-sm uppercase leading-tight sm:text-base md:text-xl">{t(l.product.name)}</p>
+                <p className="font-display text-sm uppercase leading-tight sm:text-base md:text-xl">{t(displayName(l.product).title)}</p>
+                {displayName(l.product).sub && <p className="text-xs text-muted-foreground">{t(displayName(l.product).sub!)}</p>}
                 <button aria-label={t("Remove")} onClick={() => setQty(l.id, 0)} className="shrink-0 p-1 text-muted-foreground hover:text-primary"><Trash2 className="h-5 w-5" /></button>
               </div>
               <div className="mt-2 leading-tight">

@@ -114,3 +114,10 @@ export const heroImage = hero;
 export const heroImageAr = heroAr;
 export const heroImageEn = heroEn;
 export const heroImageMobile = heroMob;
+
+/** Simple header name for controllers ("PS5 Controller") with the full name kept as the detail line. */
+export function displayName(p: { id: string; name: string }): { title: string; sub?: string } {
+  if (p.id.startsWith("ps5-pad")) return { title: "PS5 Controller", sub: p.name };
+  if (p.id.startsWith("ps4-pad")) return { title: "PS4 Controller", sub: p.name };
+  return { title: p.name };
+}

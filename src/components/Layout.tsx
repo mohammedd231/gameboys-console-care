@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ShoppingCart, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { whatsappLink, productImage, productImageList, saleActive, SALE_PERCENT, SALE_ENDS, type Product } from "@/lib/shop";
+import { whatsappLink, productImage, displayName, productImageList, saleActive, SALE_PERCENT, SALE_ENDS, type Product } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
 
 const nav = [
@@ -186,7 +186,8 @@ function ProductModal({ p, open, onClose }: { p: Product; open: boolean; onClose
           ) : (
             p.tag && <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{t(p.tag)}</span>
           )}
-          <DialogTitle className="mt-3 font-display text-xl uppercase leading-tight md:text-3xl">{t(p.name)}</DialogTitle>
+          <DialogTitle className="mt-3 font-display text-xl uppercase leading-tight md:text-3xl">{t(displayName(p).title)}</DialogTitle>
+          {displayName(p).sub && <p className="mt-1 text-sm text-muted-foreground">{t(displayName(p).sub!)}</p>}
           {p.price > 0 ? (
             <>
               <div className="mt-3">
@@ -238,7 +239,8 @@ export function ProductCard({ p }: { p: Product }) {
         <span className="absolute end-3 top-3 rounded-full bg-background/80 px-3 py-1 text-xs">{t(p.category)}</span>
       </div>
       <div className="p-4">
-        <h3 className="cursor-pointer text-base leading-tight" onClick={() => setOpen(true)}>{t(p.name)}</h3>
+        <h3 className="cursor-pointer text-base leading-tight" onClick={() => setOpen(true)}>{t(displayName(p).title)}</h3>
+        {displayName(p).sub && <p className="mt-0.5 text-xs text-muted-foreground">{t(displayName(p).sub!)}</p>}
         <div className="mt-3 flex items-center justify-between">
           {p.price > 0 ? (
             <>

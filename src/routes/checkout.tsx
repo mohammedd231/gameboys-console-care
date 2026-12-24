@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { checkoutSchema } from "@/lib/orders";
-import { GOVERNORATES, SHIPPING_FEE, whatsappLink } from "@/lib/shop";
+import { GOVERNORATES, SHIPPING_FEE, whatsappLink, displayName } from "@/lib/shop";
 import { useI18n, arabicOrderMessage } from "@/lib/i18n";
 
 export const Route = createFileRoute("/checkout")({
@@ -102,7 +102,7 @@ function Checkout() {
           <ul className="mt-4 space-y-2 text-sm">
             {lines.map((l) => (
               <li key={l.id} className="flex justify-between gap-3">
-                <span>{l.qty} × {t(l.product.name)}</span>
+                <span>{l.qty} × {t(displayName(l.product).title)}{displayName(l.product).sub ? ` (${t(displayName(l.product).sub!)})` : ""}</span>
                 <span className="shrink-0">{price(l.qty * l.product.price)}</span>
               </li>
             ))}
