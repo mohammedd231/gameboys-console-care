@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, MessageCircle, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { productImage } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function Cart() {
-  const { lines, total, setQty, orderLink, clear } = useCart();
+  const { lines, total, setQty, clear } = useCart();
   const { t, price } = useI18n();
   if (!lines.length)
     return (
@@ -53,9 +53,6 @@ function Cart() {
       <Link to="/checkout" className="btn mt-6 w-full bg-primary py-4 text-primary-foreground">
         {t("Proceed")}
       </Link>
-      <a href={orderLink()} target="_blank" rel="noreferrer" className="btn mt-3 w-full border bg-secondary py-4 text-secondary-foreground">
-        <MessageCircle className="h-5 w-5" /> {t("Or order on WhatsApp")}
-      </a>
     </div>
   );
 }
