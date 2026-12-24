@@ -37,7 +37,25 @@ export type Product = {
   tag?: string;
   active?: boolean;
   sort?: number;
+  /** Set while a sale is on: the price before the discount. */
+  oldPrice?: number;
 };
+
+/** New Year sale: 10% off everything except consoles. Change SALE_ENDS to extend or end it (Cairo time). */
+export const SALE_PERCENT = 10;
+export const SALE_ENDS = "2027-01-05T23:59:59+02:00";
+export const saleActive = () => Date.now() <= new Date(SALE_ENDS).getTime();
+const CONSOLE_IDS = ["ps5-disc", "ps5-digital", "ps4-slim", "xbox-x", "xbox-s"];
+export const isConsole = (p: Product) =>
+  p.category === "Handhelds" || CONSOLE_IDS.includes(p.id) || (/console/i.test(p.name) && !/controller|pad/i.test(p.name));
+export const applySale = (products: Product[]): Product[] =>
+  saleActive()
+    ? products.map((p) =>
+        p.price > 0 && !isConsole(p)
+          ? { ...p, oldPrice: p.price, price: Math.round((p.price * (100 - SALE_PERCENT)) / 100) }
+          : p,
+      )
+    : products;
 
 const BUILT_IN: Record<string, string> = { hero, controller, accessories };
 const CATEGORY_FALLBACK: Record<Category, string> = { PS5: hero, PS4: hero, Xbox: hero, Handhelds: accessories, Accessories: accessories, Games: controller };

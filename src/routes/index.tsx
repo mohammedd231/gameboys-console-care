@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wrench, Truck, ShieldCheck } from "lucide-react";
-import { CATEGORIES, heroImageAr, heroImageEn, heroImageMobile, repairImage } from "@/lib/shop";
+import { useEffect, useState } from "react";
+import { CATEGORIES, heroImageAr, heroImageEn, heroImageMobile, repairImage, saleActive, SALE_PERCENT } from "@/lib/shop";
 import { useProducts } from "@/lib/cart";
 import { ProductCard } from "@/components/Layout";
 import { useI18n } from "@/lib/i18n";
@@ -21,6 +22,8 @@ function Index() {
   const PRODUCTS = useProducts();
   const { t, lang } = useI18n();
   const ar = lang === "ar";
+  const [sale, setSale] = useState(false);
+  useEffect(() => setSale(saleActive()), []);
   return (
     <>
       <section className="relative overflow-hidden bg-[#0b0f2a] [container-type:inline-size]">
@@ -40,14 +43,28 @@ function Index() {
             ar ? "md:inset-x-auto md:right-[4.6cqw] md:text-right" : "md:inset-x-auto md:left-[6cqw] md:text-left"
           }`}
         >
-          <h1 className="text-[9.5vw] uppercase leading-[1.15] md:text-[2.7cqw]">
-            {t("Level up")} <span className="block text-[#ff5a4d]">{t("your game")}</span>
-          </h1>
-          <p className="mt-[2.5vw] text-[3.9vw] leading-relaxed text-white/95 md:mt-[1.1cqw] md:text-[1.12cqw] md:leading-[1.65]">
-            {t("PS5, PS4, Xbox, accessories and expert repairs — all in one shop.")}
-          </p>
+          {sale ? (
+            <>
+              <h1 className="text-[9.5vw] uppercase leading-[1.1] md:text-[2.7cqw]">{t("New Year Sale")}</h1>
+              <span className="mt-[2vw] inline-block -rotate-3 rounded-xl bg-[#ffd21f] px-[4vw] py-[1vw] font-display text-[8vw] uppercase text-[#0b0f2a] shadow-xl [text-shadow:none] md:mt-[.9cqw] md:px-[1.1cqw] md:py-[.4cqw] md:text-[3.1cqw]">
+                {ar ? `خصم ${SALE_PERCENT}%` : `-${SALE_PERCENT}% OFF`}
+              </span>
+              <p className="mt-[3vw] text-[3.9vw] leading-relaxed text-white/95 md:mt-[1.1cqw] md:text-[1.12cqw] md:leading-[1.65]">
+                {t("On controllers, games and accessories. Consoles at their usual price.")}
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="text-[9.5vw] uppercase leading-[1.15] md:text-[2.7cqw]">
+                {t("Level up")} <span className="block text-[#ff5a4d]">{t("your game")}</span>
+              </h1>
+              <p className="mt-[2.5vw] text-[3.9vw] leading-relaxed text-white/95 md:mt-[1.1cqw] md:text-[1.12cqw] md:leading-[1.65]">
+                {t("PS5, PS4, Xbox, accessories and expert repairs — all in one shop.")}
+              </p>
+            </>
+          )}
           <div className="mt-[4vw] flex flex-wrap justify-center gap-[2.5vw] md:mt-[1.6cqw] md:justify-start md:gap-[.7cqw]">
-            <Link to="/shop" className="btn bg-primary text-primary-foreground shadow-glow-red max-md:!px-[5vw] max-md:!py-[2.8vw] max-md:!text-[3.4vw] md:!px-[1.5cqw] md:!py-[.75cqw] md:!text-[1.02cqw]">{t("Shop now")}</Link>
+            <Link to="/shop" className="btn bg-primary text-primary-foreground shadow-glow-red max-md:!px-[5vw] max-md:!py-[2.8vw] max-md:!text-[3.4vw] md:!px-[1.5cqw] md:!py-[.75cqw] md:!text-[1.02cqw]">{sale ? t("Shop the sale") : t("Shop now")}</Link>
             <Link to="/maintenance" className="btn border border-accent bg-[rgba(10,14,40,.45)] text-white max-md:!px-[5vw] max-md:!py-[2.8vw] max-md:!text-[3.4vw] md:!px-[1.5cqw] md:!py-[.75cqw] md:!text-[1.02cqw]">{t("Book a repair")}</Link>
           </div>
         </div>

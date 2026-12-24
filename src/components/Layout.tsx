@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShoppingCart, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { whatsappLink, productImage, type Product } from "@/lib/shop";
+import { whatsappLink, productImage, saleActive, SALE_PERCENT, SALE_ENDS, type Product } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
 
 const nav = [
@@ -32,6 +32,20 @@ function ThemeToggle({ className = "", withLabel = false }: { className?: string
       {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
       {withLabel && label}
     </button>
+  );
+}
+
+export function SaleBar() {
+  const { t } = useI18n();
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(saleActive()), []);
+  if (!on) return null;
+  return (
+    <div className="relative z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-[#d71f2f] to-[#ff5a4d] px-3 py-2 text-center text-xs font-bold text-white md:text-sm">
+      <span className="font-display uppercase">✦ {t("New Year Sale")}</span>
+      <span className="rounded-full bg-white px-3 py-0.5 text-[#d71f2f]">-{SALE_PERCENT}%</span>
+      <span>{t("on everything except consoles")} · {t("until")} {new Date(SALE_ENDS).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+    </div>
   );
 }
 
@@ -148,7 +162,11 @@ export function ProductCard({ p }: { p: Product }) {
     <div className="group overflow-hidden rounded-xl border bg-card transition-all hover:-translate-y-1 hover:border-accent hover:shadow-glow-blue">
       <div className="relative aspect-square overflow-hidden">
         <img src={productImage(p)} alt={t(p.name)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        {p.tag && <span className="absolute start-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{t(p.tag)}</span>}
+        {p.oldPrice ? (
+          <span className="absolute start-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">-{SALE_PERCENT}%</span>
+        ) : (
+          p.tag && <span className="absolute start-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{t(p.tag)}</span>
+        )}
         <span className="absolute end-3 top-3 rounded-full bg-background/80 px-3 py-1 text-xs">{t(p.category)}</span>
       </div>
       <div className="p-4">
@@ -156,7 +174,14 @@ export function ProductCard({ p }: { p: Product }) {
         <div className="mt-3 flex items-center justify-between">
           {p.price > 0 ? (
             <>
-              <span className="font-display text-accent">{price(p.price)}</span>
+              {p.oldPrice ? (
+                <span className="leading-tight">
+                  <span className="block text-xs text-muted-foreground line-through">{price(p.oldPrice)}</span>
+                  <span className="font-display text-primary">{price(p.price)}</span>
+                </span>
+              ) : (
+                <span className="font-display text-accent">{price(p.price)}</span>
+              )}
               <button onClick={() => add(p.id)} className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
                 {t("Add")}
               </button>

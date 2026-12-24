@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { whatsappLink, type Product } from "./shop";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { applySale, whatsappLink, type Product } from "./shop";
 import { arabicOrderMessage } from "./i18n";
 
 type Line = { id: string; qty: number };
@@ -17,7 +17,8 @@ type Ctx = {
 const CartContext = createContext<Ctx | null>(null);
 const KEY = "gameboys-cart";
 
-export function CartProvider({ children, products }: { children: ReactNode; products: Product[] }) {
+export function CartProvider({ children, products: allProducts }: { children: ReactNode; products: Product[] }) {
+  const products = useMemo(() => applySale(allProducts), [allProducts]);
   const [raw, setRaw] = useState<Line[]>([]);
   useEffect(() => {
     try {

@@ -14,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
-import { Header, Footer, WhatsAppFab } from "@/components/Layout";
+import { Header, SaleBar, Footer, WhatsAppFab } from "@/components/Layout";
 import { LangProvider } from "@/lib/i18n";
 import { getProducts } from "@/lib/shop-api";
 
@@ -107,6 +107,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LangProvider>
       <CartProvider products={products}>
+        <SaleBar />
         <Header />
         <main className={isHome ? "" : "pt-36 md:pt-48"}>
           <Outlet />
