@@ -20,11 +20,11 @@ const AR: Record<string, string> = {
   "Easy WhatsApp orders": "طلب سهل عبر واتساب", "Pick, send, we confirm.": "اختر وأرسل ونحن نؤكد.",
   "In-house repairs": "صيانة داخل المحل", "Consoles & controllers fixed fast.": "إصلاح سريع للأجهزة وأذرع التحكم.",
   Featured: "المنتجات المميزة", "View all →": "عرض الكل ←",
-  "Console broken?": "جهازك معطل؟", "We fix it.": "نحن نصلحه.",
+  "Console broken?": "جهازك بايظ؟", "We fix it.": "إحنا نصلحه.",
   "Overheating, HDMI, controller drift, disc drive — our technicians repair PlayStation and Xbox consoles.": "سخونة، منفذ HDMI، ذراع تحكم، قارئ الأسطوانات — فنيونا يصلحون أجهزة بلايستيشن وإكس بوكس.",
   "See repair services": "شاهد خدمات الصيانة",
   // categories / shop
-  All: "الكل", Handhelds: "أجهزة محمولة", Accessories: "إكسسوارات", Games: "ألعاب", Xbox: "إكس بوكس", Add: "أضف", "Ask for price": "اسأل عن السعر", Ask: "اسأل",
+  All: "الكل", Handhelds: "أجهزة محمولة", Accessories: "إكسسوارات", Games: "ألعاب", Xbox: "إكس بوكس", Add: "أضف", "Ask for price": "اسأل عن السعر", "Send order on WhatsApp": "ابعت الطلب على واتساب", "We confirm your order on WhatsApp. Pay cash on delivery.": "هنأكد معاك الطلب على واتساب. الدفع كاش عند الاستلام.", Ask: "اسأل",
   "Hot": "الأكثر طلبًا", "Used – checked": "مستعمل – مفحوص",
   // cart
   "Your cart is empty": "سلتك فارغة", "Go shopping": "تسوق الآن", Less: "أقل", More: "أكثر", Remove: "حذف",
