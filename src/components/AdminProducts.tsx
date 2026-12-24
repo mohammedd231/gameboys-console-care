@@ -78,7 +78,8 @@ function ProductForm({ initial, onDone }: { initial: Partial<Product>; onDone: (
   const [category, setCategory] = useState<Category>(initial.category ?? "PS5");
   const [price, setPrice] = useState(String(initial.price ?? ""));
   const [tag, setTag] = useState(initial.tag ?? "");
-  const [image, setImage] = useState(initial.image ?? "");
+  const [images, setImages] = useState<string[]>((initial.image ?? "").split("|").map((x) => x.trim()).filter(Boolean));
+  const image = images.join("|");
   const [active, setActive] = useState(initial.active !== false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -89,7 +90,7 @@ function ProductForm({ initial, onDone }: { initial: Partial<Product>; onDone: (
     setError("");
     try {
       const { url } = await adminUploadImage({ data: await shrink(f) });
-      setImage(url);
+      setImages((prev) => [...prev, url]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
     }
@@ -114,12 +115,22 @@ function ProductForm({ initial, onDone }: { initial: Partial<Product>; onDone: (
   return (
     <>
       <DialogHeader><DialogTitle className="font-display">{initial.id ? "Edit product" : "Add product"}</DialogTitle></DialogHeader>
-      <div className="flex items-center gap-4">
-        <img src={productImage({ image, category })} alt="" className="h-24 w-24 rounded-lg border object-cover" />
-        <label className="btn cursor-pointer border bg-secondary px-4 py-2 text-xs text-secondary-foreground">
-          <ImagePlus className="h-4 w-4" /> {busy ? "Uploading…" : "Upload photo"}
-          <input type="file" accept="image/*" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
-        </label>
+      <div>
+        <p className="text-sm">Photos (the first one is the main photo)</p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          {images.length === 0 && <img src={productImage({ image: "", category })} alt="" className="h-20 w-20 rounded-lg border object-cover opacity-60" />}
+          {images.map((src, i) => (
+            <div key={src + i} className="relative">
+              <img src={productImage({ image: src, category })} alt="" className={`h-20 w-20 rounded-lg border-2 object-cover ${i === 0 ? "border-primary" : ""}`} />
+              <button type="button" onClick={() => setImages(images.filter((_, j) => j !== i))} className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-destructive text-xs text-white" aria-label="Remove photo">✕</button>
+              {i > 0 && <button type="button" onClick={() => setImages([src, ...images.filter((_, j) => j !== i)])} className="absolute inset-x-0 bottom-0 rounded-b-md bg-black/60 text-[10px] text-white">Make main</button>}
+            </div>
+          ))}
+          <label className="btn cursor-pointer border bg-secondary px-4 py-2 text-xs text-secondary-foreground">
+            <ImagePlus className="h-4 w-4" /> {busy ? "Uploading…" : images.length ? "Add photo" : "Upload photo"}
+            <input type="file" accept="image/*" className="hidden" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+        </div>
       </div>
       <label className="text-sm">Name
         <input className={`${field} mt-1`} value={name} onChange={(e) => setName(e.target.value)} />

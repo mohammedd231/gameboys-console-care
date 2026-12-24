@@ -117,7 +117,7 @@ export const adminSaveProduct = createServerFn({ method: "POST" })
         name: z.string().trim().min(2).max(100),
         category: z.enum(CATEGORIES as [string, ...string[]]),
         price: z.number().int().min(0).max(1_000_000),
-        image: z.string().max(500).default(""),
+        image: z.string().max(3000).default(""),
         tag: z.string().trim().max(30).default(""),
         active: z.boolean().default(true),
       })

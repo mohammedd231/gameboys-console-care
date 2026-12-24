@@ -2,7 +2,8 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShoppingCart, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { whatsappLink, productImage, saleActive, SALE_PERCENT, SALE_ENDS, type Product } from "@/lib/shop";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { whatsappLink, productImage, productImageList, saleActive, SALE_PERCENT, SALE_ENDS, type Product } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
 
 const nav = [
@@ -155,12 +156,79 @@ export function Footer() {
   );
 }
 
+function ProductModal({ p, open, onClose }: { p: Product; open: boolean; onClose: () => void }) {
+  const { add } = useCart();
+  const { t, price } = useI18n();
+  const imgs = productImageList(p);
+  const [idx, setIdx] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={(o) => { if (!o) { onClose(); setIdx(0); setQty(1); setAdded(false); } }}>
+      <DialogContent className="max-h-[92vh] w-full max-w-4xl gap-0 overflow-y-auto p-4 md:grid md:grid-cols-[1.1fr_1fr] md:gap-7 md:p-6 max-md:!bottom-0 max-md:!top-auto max-md:!translate-y-0 max-md:rounded-b-none">
+        <div>
+          <div className="aspect-square overflow-hidden rounded-xl bg-muted">
+            <img src={imgs[Math.min(idx, imgs.length - 1)]} alt={t(p.name)} className="h-full w-full object-cover" />
+          </div>
+          {imgs.length > 1 && (
+            <div className="mt-3 flex gap-2">
+              {imgs.map((src, i) => (
+                <button key={i} onClick={() => setIdx(i)} aria-label={`${t(p.name)} ${i + 1}`} className={`h-16 w-16 overflow-hidden rounded-lg border-2 md:h-[4.6rem] md:w-[4.6rem] ${i === idx ? "border-primary" : "border-border opacity-70 hover:opacity-100"}`}>
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="mt-4 md:mt-0">
+          {p.oldPrice ? (
+            <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">-{SALE_PERCENT}% {t("New Year Sale")}</span>
+          ) : (
+            p.tag && <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{t(p.tag)}</span>
+          )}
+          <DialogTitle className="mt-3 font-display text-xl uppercase leading-tight md:text-3xl">{t(p.name)}</DialogTitle>
+          {p.price > 0 ? (
+            <>
+              <div className="mt-3">
+                {p.oldPrice && <span className="block text-muted-foreground line-through">{price(p.oldPrice)}</span>}
+                <span className={`font-display text-2xl md:text-3xl ${p.oldPrice ? "text-primary" : "text-accent"}`}>{price(p.price)}</span>
+              </div>
+              <div className="mt-5 flex items-center gap-3">
+                <div className="flex items-center gap-3 rounded-lg bg-secondary px-3 py-2 font-bold">
+                  <button aria-label={t("Less")} onClick={() => setQty(Math.max(1, qty - 1))} className="px-1">−</button>
+                  <span className="w-5 text-center">{qty}</span>
+                  <button aria-label={t("More")} onClick={() => setQty(qty + 1)} className="px-1">+</button>
+                </div>
+                <button
+                  onClick={() => { for (let i = 0; i < qty; i++) add(p.id); setAdded(true); }}
+                  className="btn flex-1 bg-primary py-3.5 text-primary-foreground"
+                >
+                  {added ? t("Added ✓") : t("Add to cart")}
+                </button>
+              </div>
+              {added && <Link to="/cart" onClick={onClose} className="mt-3 block text-center text-sm text-accent underline">{t("View cart")}</Link>}
+              <p className="mt-4 text-xs text-muted-foreground">{t("Cash on delivery · we confirm your order on WhatsApp")}</p>
+            </>
+          ) : (
+            <>
+              <p className="mt-3 font-display text-lg text-muted-foreground">{t("Ask for price")}</p>
+              <a href={whatsappLink(`Hello GameBoys! What's the price of ${p.name}?`)} target="_blank" rel="noreferrer" className="btn mt-5 w-full bg-primary py-3.5 text-primary-foreground">{t("Ask")}</a>
+            </>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function ProductCard({ p }: { p: Product }) {
   const { add } = useCart();
   const { t, price } = useI18n();
+  const [open, setOpen] = useState(false);
   return (
     <div className="group overflow-hidden rounded-xl border bg-card transition-all hover:-translate-y-1 hover:border-accent hover:shadow-glow-blue">
-      <div className="relative aspect-square overflow-hidden">
+      <ProductModal p={p} open={open} onClose={() => setOpen(false)} />
+      <div className="relative aspect-square cursor-pointer overflow-hidden" onClick={() => setOpen(true)}>
         <img src={productImage(p)} alt={t(p.name)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {p.oldPrice ? (
           <span className="absolute start-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">-{SALE_PERCENT}%</span>
@@ -170,7 +238,7 @@ export function ProductCard({ p }: { p: Product }) {
         <span className="absolute end-3 top-3 rounded-full bg-background/80 px-3 py-1 text-xs">{t(p.category)}</span>
       </div>
       <div className="p-4">
-        <h3 className="text-base leading-tight">{t(p.name)}</h3>
+        <h3 className="cursor-pointer text-base leading-tight" onClick={() => setOpen(true)}>{t(p.name)}</h3>
         <div className="mt-3 flex items-center justify-between">
           {p.price > 0 ? (
             <>

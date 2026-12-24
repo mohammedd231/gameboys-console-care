@@ -61,8 +61,15 @@ const BUILT_IN: Record<string, string> = { hero, controller, accessories };
 const CATEGORY_FALLBACK: Record<Category, string> = { PS5: hero, PS4: hero, Xbox: hero, Handhelds: accessories, Accessories: accessories, Games: controller };
 
 /** The picture to show for a product (own upload > built-in photo > category default). */
-export const productImage = (p: Pick<Product, "image" | "category">) =>
-  p.image.startsWith("asset:") ? (BUILT_IN[p.image.slice(6)] ?? CATEGORY_FALLBACK[p.category]) : p.image || CATEGORY_FALLBACK[p.category];
+const resolveImage = (img: string, category: Category) =>
+  img.startsWith("asset:") ? (BUILT_IN[img.slice(6)] ?? CATEGORY_FALLBACK[category]) : img || CATEGORY_FALLBACK[category];
+
+/** A product's photos are stored in `image`, several separated by "|". The first one is the main photo. */
+export const productImageList = (p: Pick<Product, "image" | "category">): string[] => {
+  const parts = p.image.split("|").map((x) => x.trim()).filter(Boolean);
+  return (parts.length ? parts : [""]).map((x) => resolveImage(x, p.category));
+};
+export const productImage = (p: Pick<Product, "image" | "category">) => productImageList(p)[0]!;
 
 // Starter catalog. Used to seed the database and as the local-dev fallback; the live shop reads products from Supabase.
 export const SAMPLE_PRODUCTS: Product[] = [
