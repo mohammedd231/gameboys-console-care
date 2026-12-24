@@ -38,7 +38,7 @@ const AR: Record<string, string> = {
   "Notes (optional)": "ملاحظات (اختياري)", Payment: "الدفع",
   "Cash on delivery": "الدفع عند الاستلام", "Pay the courier. We call or message you to confirm first.": "ادفع للمندوب. نتصل بك أو نراسلك للتأكيد أولًا.",
   "Card or mobile wallet": "بطاقة أو محفظة إلكترونية", "Pay now on Paymob's secure page.": "ادفع الآن عبر صفحة Paymob الآمنة.",
-  "Your order": "طلبك", Subtotal: "المجموع الفرعي", Shipping: "الشحن", Free: "مجاني", Total: "الإجمالي",
+  "Your order": "طلبك", Subtotal: "المجموع الفرعي", Shipping: "الشحن", Free: "مجاني", "Not set yet": "لم يحدد بعد", Total: "الإجمالي",
   "Placing order…": "جارٍ إرسال الطلب…", "Continue to payment": "المتابعة للدفع", "Place order": "تأكيد الطلب",
   "We couldn't place your order. Check your connection and try again, or order on WhatsApp.": "تعذر إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى أو اطلب عبر واتساب.",
   "Enter your full name": "أدخل اسمك بالكامل", "Enter a valid Egyptian mobile number": "أدخل رقم موبايل مصري صحيح",
@@ -98,7 +98,7 @@ export function arabicOrderMessage(
     `أهلاً جيم بويز! عايز أطلب:\n` +
     lines.map((l) => `• ${l.qty} × ${l.product.name} — ${egp(l.qty * l.product.price)}`).join("\n") +
     `\n\nالمجموع: ${egp(total)}` +
-    `\nالشحن: ${shipping ? egp(shipping) : "مجاني"}` +
+    `\nالشحن: ${shipping ? egp(shipping) : "لم يحدد بعد"}` +
     `\nالإجمالي: ${egp(total + shipping)}` +
     (customer
       ? `\n\nالاسم: ${customer.name}\nالموبايل: ${customer.phone}` +

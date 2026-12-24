@@ -212,7 +212,7 @@ function ProductModal({ p, open, onClose }: { p: Product; open: boolean; onClose
           ) : (
             <>
               <p className="mt-3 font-display text-lg text-muted-foreground">{t("Ask for price")}</p>
-              <a href={whatsappLink(`Hello GameBoys! What's the price of ${p.name}?`)} target="_blank" rel="noreferrer" className="btn mt-5 w-full bg-primary py-3.5 text-primary-foreground">{t("Ask")}</a>
+              <a href={whatsappLink(`أهلاً جيم بويز! كام سعر ${p.name}؟`)} target="_blank" rel="noreferrer" className="btn mt-5 w-full bg-primary py-3.5 text-primary-foreground">{t("Ask")}</a>
             </>
           )}
         </div>
@@ -257,7 +257,7 @@ export function ProductCard({ p }: { p: Product }) {
           ) : (
             <>
               <span className="font-display text-sm text-muted-foreground">{t("Ask for price")}</span>
-              <a href={whatsappLink(`Hello GameBoys! What's the price of ${p.name}?`)} target="_blank" rel="noreferrer" className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
+              <a href={whatsappLink(`أهلاً جيم بويز! كام سعر ${p.name}؟`)} target="_blank" rel="noreferrer" className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
                 {t("Ask")}
               </a>
             </>

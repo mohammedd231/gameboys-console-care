@@ -109,7 +109,7 @@ function Checkout() {
           </ul>
           <div className="mt-4 space-y-1 border-t pt-4 text-sm">
             <p className="flex justify-between"><span className="text-muted-foreground">{t("Subtotal")}</span>{price(total)}</p>
-            <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{SHIPPING_FEE ? price(SHIPPING_FEE) : t("Free")}</p>
+            <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{SHIPPING_FEE ? price(SHIPPING_FEE) : t("Not set yet")}</p>
             <p className="flex justify-between pt-2 font-display text-lg"><span>{t("Total")}</span><span className="text-primary">{price(total + SHIPPING_FEE)}</span></p>
           </div>
           <button onClick={submit} className="btn mt-5 w-full bg-whatsapp py-4 text-white">

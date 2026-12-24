@@ -95,7 +95,7 @@ function OrderPage() {
           ))}
         </ul>
         <div className="mt-4 space-y-1 border-t pt-4 text-sm">
-          <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{order.shipping ? price(order.shipping) : t("Free")}</p>
+          <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{order.shipping ? price(order.shipping) : t("Not set yet")}</p>
           <p className="flex justify-between font-display text-lg"><span>{t("Total")}</span><span className="text-primary">{price(order.total)}</span></p>
           <p className="text-muted-foreground">
             {order.payment === "cod" ? t("Pay the courier on delivery.") : order.paymentStatus === "paid" ? t("Paid by card.") : t("Card payment pending.")}
