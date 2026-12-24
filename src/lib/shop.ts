@@ -24,8 +24,8 @@ export const formatPrice = (n: number) => `${n.toLocaleString("en-US")} ${CURREN
 export const whatsappLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-export type Category = "PS5" | "PS4" | "Xbox" | "Accessories" | "Games";
-export const CATEGORIES: Category[] = ["PS5", "PS4", "Xbox", "Accessories", "Games"];
+export type Category = "PS5" | "PS4" | "Xbox" | "Handhelds" | "Accessories" | "Games";
+export const CATEGORIES: Category[] = ["PS5", "PS4", "Xbox", "Handhelds", "Accessories", "Games"];
 
 export type Product = {
   id: string;
@@ -40,7 +40,7 @@ export type Product = {
 };
 
 const BUILT_IN: Record<string, string> = { hero, controller, accessories };
-const CATEGORY_FALLBACK: Record<Category, string> = { PS5: hero, PS4: hero, Xbox: hero, Accessories: accessories, Games: controller };
+const CATEGORY_FALLBACK: Record<Category, string> = { PS5: hero, PS4: hero, Xbox: hero, Handhelds: accessories, Accessories: accessories, Games: controller };
 
 /** The picture to show for a product (own upload > built-in photo > category default). */
 export const productImage = (p: Pick<Product, "image" | "category">) =>
@@ -48,18 +48,31 @@ export const productImage = (p: Pick<Product, "image" | "category">) =>
 
 // Starter catalog. Used to seed the database and as the local-dev fallback; the live shop reads products from Supabase.
 export const SAMPLE_PRODUCTS: Product[] = [
-  { id: "ps5-disc", name: "PlayStation 5 Console (Disc)", category: "PS5", price: 32000, image: "asset:hero", tag: "Hot" },
-  { id: "ps5-digital", name: "PlayStation 5 Digital Edition", category: "PS5", price: 28000, image: "asset:hero" },
-  { id: "ps5-pad", name: "DualSense Wireless Controller", category: "PS5", price: 3800, image: "asset:controller" },
-  { id: "ps4-slim", name: "PlayStation 4 Slim 1TB", category: "PS4", price: 14500, image: "asset:hero", tag: "Used – checked" },
-  { id: "ps4-pad", name: "DualShock 4 Controller", category: "PS4", price: 2200, image: "asset:controller" },
-  { id: "xbox-x", name: "Xbox Series X", category: "Xbox", price: 31000, image: "asset:hero" },
+  { id: "ps5-disc", name: "PlayStation 5 Console (Disc + Digital)", category: "PS5", price: 52000, image: "/products/ps5-disc.webp", tag: "Hot" },
+  { id: "ps5-digital", name: "PlayStation 5 Digital Edition (Digital Only)", category: "PS5", price: 47000, image: "/products/ps5-digital.webp" },
+  { id: "ps5-pad", name: "DualSense Wireless Controller – White", category: "PS5", price: 3800, image: "/products/ps5-pad.webp" },
+  { id: "ps5-pad-red", name: "DualSense Wireless Controller – Cosmic Red", category: "PS5", price: 0, image: "/products/ps5-pad-red.webp", active: false },
+  { id: "ps4-slim", name: "PlayStation 4 Slim 1TB", category: "PS4", price: 14500, image: "/products/ps4-slim.webp", tag: "Used – checked" },
+  { id: "ps4-pad", name: "DualShock 4 Controller – Black", category: "PS4", price: 2200, image: "/products/ps4-pad.webp" },
+  { id: "ps4-pad-orange", name: "DualShock 4 Controller – Orange", category: "PS4", price: 0, image: "/products/ps4-pad-orange.webp", active: false },
+  { id: "xbox-x", name: "Xbox Series X", category: "Xbox", price: 31000, image: "/products/xbox-x.webp" },
+  { id: "switch", name: "Nintendo Switch Console", category: "Handhelds", price: 0, image: "/products/switch.webp", active: false },
+  { id: "ps-portal", name: "PlayStation Portal Remote Player", category: "Handhelds", price: 0, image: "/products/ps-portal.webp", active: false },
+  { id: "psp", name: "Sony PSP Portable Console", category: "Handhelds", price: 0, image: "/products/psp.webp", active: false },
+  { id: "r36s-black", name: "R36S Retro Handheld Console – Black", category: "Handhelds", price: 0, image: "/products/r36s-black.webp", active: false },
+  { id: "r36s-blue", name: "R36S Retro Handheld Console – Blue", category: "Handhelds", price: 0, image: "/products/r36s-blue.webp", active: false },
+  { id: "g29-wheel", name: "Logitech G29 Driving Force Racing Wheel", category: "Accessories", price: 0, image: "/products/g29-wheel.webp", active: false },
+  { id: "g-shifter", name: "Logitech Driving Force Shifter", category: "Accessories", price: 0, image: "/products/g-shifter.webp", active: false },
+  { id: "ctrl-kit", name: "Controller Accessories Kit", category: "Accessories", price: 0, image: "/products/ctrl-kit.webp", active: false },
+  { id: "ps-backpack", name: "PlayStation-Style Backpack", category: "Accessories", price: 0, image: "/products/ps-backpack.webp", active: false },
+  { id: "fc27-ps5", name: "EA SPORTS FC 27 (PS5 Disc)", category: "Games", price: 3700, image: "/products/fc27-ps5.webp", tag: "New" },
+  { id: "cod-mw-ps5", name: "Call of Duty: Modern Warfare (PS5 Disc)", category: "Games", price: 3750, image: "/products/cod-mw-ps5.webp" },
+  { id: "rayman-ps5", name: "Rayman Legends Retold (PS5 Disc)", category: "Games", price: 3200, image: "/products/rayman-ps5.webp" },
   { id: "xbox-s", name: "Xbox Series S", category: "Xbox", price: 17500, image: "asset:hero" },
   { id: "xbox-pad", name: "Xbox Wireless Controller", category: "Xbox", price: 3200, image: "asset:controller" },
   { id: "headset", name: "Gaming Headset", category: "Accessories", price: 1900, image: "asset:accessories" },
   { id: "dock", name: "Dual Controller Charging Dock", category: "Accessories", price: 850, image: "asset:accessories" },
   { id: "hdmi", name: "HDMI 2.1 Cable", category: "Accessories", price: 350, image: "asset:accessories" },
-  { id: "games", name: "Latest Games (ask for titles)", category: "Games", price: 2500, image: "asset:controller" },
 ];
 
 export const SERVICES = [
