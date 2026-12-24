@@ -154,10 +154,21 @@ export function ProductCard({ p }: { p: Product }) {
       <div className="p-4">
         <h3 className="text-base leading-tight">{t(p.name)}</h3>
         <div className="mt-3 flex items-center justify-between">
-          <span className="font-display text-accent">{price(p.price)}</span>
-          <button onClick={() => add(p.id)} className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
-            {t("Add")}
-          </button>
+          {p.price > 0 ? (
+            <>
+              <span className="font-display text-accent">{price(p.price)}</span>
+              <button onClick={() => add(p.id)} className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
+                {t("Add")}
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="font-display text-sm text-muted-foreground">{t("Ask for price")}</span>
+              <a href={whatsappLink(`Hello GameBoys! What's the price of ${p.name}?`)} target="_blank" rel="noreferrer" className="btn bg-primary px-4 py-2 text-xs text-primary-foreground">
+                {t("Ask")}
+              </a>
+            </>
+          )}
         </div>
       </div>
     </div>

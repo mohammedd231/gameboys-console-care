@@ -24,7 +24,7 @@ const AR: Record<string, string> = {
   "Overheating, HDMI, controller drift, disc drive — our technicians repair PlayStation and Xbox consoles.": "سخونة، منفذ HDMI، ذراع تحكم، قارئ الأسطوانات — فنيونا يصلحون أجهزة بلايستيشن وإكس بوكس.",
   "See repair services": "شاهد خدمات الصيانة",
   // categories / shop
-  All: "الكل", Handhelds: "أجهزة محمولة", Accessories: "إكسسوارات", Games: "ألعاب", Xbox: "إكس بوكس", Add: "أضف",
+  All: "الكل", Handhelds: "أجهزة محمولة", Accessories: "إكسسوارات", Games: "ألعاب", Xbox: "إكس بوكس", Add: "أضف", "Ask for price": "اسأل عن السعر", Ask: "اسأل",
   "Hot": "الأكثر طلبًا", "Used – checked": "مستعمل – مفحوص",
   // cart
   "Your cart is empty": "سلتك فارغة", "Go shopping": "تسوق الآن", Less: "أقل", More: "أكثر", Remove: "حذف",
