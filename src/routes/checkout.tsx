@@ -4,7 +4,7 @@ import { useState, type ChangeEvent, type ReactNode } from "react";
 import { useCart } from "@/lib/cart";
 import { checkoutSchema } from "@/lib/orders";
 import { GOVERNORATES, SHIPPING_FEE, whatsappLink } from "@/lib/shop";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, arabicOrderMessage } from "@/lib/i18n";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -64,16 +64,7 @@ function Checkout() {
       return;
     }
     setErrors({});
-    const text =
-      `Hello GameBoys! I'd like to order:\n` +
-      lines.map((l) => `• ${l.qty} x ${l.product.name} — ${price(l.qty * l.product.price)}`).join("\n") +
-      `\n\nSubtotal: ${price(total)}` +
-      (SHIPPING_FEE ? `\nShipping: ${price(SHIPPING_FEE)}` : "") +
-      `\nTotal: ${price(total + SHIPPING_FEE)}` +
-      `\n\nName: ${form.name}\nPhone: ${form.phone}` +
-      (form.email ? `\nEmail: ${form.email}` : "") +
-      `\nGovernorate: ${form.governorate}\nAddress: ${form.address}` +
-      (form.notes ? `\nNotes: ${form.notes}` : "");
+    const text = arabicOrderMessage(lines, total, SHIPPING_FEE, form);
     window.open(whatsappLink(text), "_blank", "noopener");
   }
 

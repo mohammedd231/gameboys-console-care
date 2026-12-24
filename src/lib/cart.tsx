@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { formatPrice, whatsappLink, type Product } from "./shop";
+import { whatsappLink, type Product } from "./shop";
+import { arabicOrderMessage } from "./i18n";
 
 type Line = { id: string; qty: number };
 type Ctx = {
@@ -44,12 +45,7 @@ export function CartProvider({ children, products }: { children: ReactNode; prod
     },
     setQty: (id, qty) => save(qty <= 0 ? raw.filter((l) => l.id !== id) : raw.map((l) => (l.id === id ? { ...l, qty } : l))),
     clear: () => save([]),
-    orderLink: () =>
-      whatsappLink(
-        `Hello GameBoys! I'd like to order:\n` +
-          lines.map((l) => `• ${l.qty} x ${l.product.name} — ${formatPrice(l.qty * l.product.price)}`).join("\n") +
-          `\nTotal: ${formatPrice(total)}`,
-      ),
+    orderLink: () => whatsappLink(arabicOrderMessage(lines, total, 0)),
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

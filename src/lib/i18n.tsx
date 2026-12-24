@@ -84,6 +84,29 @@ const AR: Record<string, string> = {
   "HDMI 2.1 Cable": "كابل HDMI 2.1",
 };
 
+/** Order message for WhatsApp: always Egyptian Arabic, product names stay as they are. */
+export function arabicOrderMessage(
+  lines: { qty: number; product: { name: string; price: number } }[],
+  total: number,
+  shipping: number,
+  customer?: { name: string; phone: string; email?: string; governorate: string; address: string; notes?: string },
+) {
+  const egp = (n: number) => `${n.toLocaleString("en-US")} ج.م`;
+  return (
+    `أهلاً جيم بويز! عايز أطلب:\n` +
+    lines.map((l) => `• ${l.qty} × ${l.product.name} — ${egp(l.qty * l.product.price)}`).join("\n") +
+    `\n\nالمجموع: ${egp(total)}` +
+    `\nالشحن: ${shipping ? egp(shipping) : "مجاني"}` +
+    `\nالإجمالي: ${egp(total + shipping)}` +
+    (customer
+      ? `\n\nالاسم: ${customer.name}\nالموبايل: ${customer.phone}` +
+        (customer.email ? `\nالإيميل: ${customer.email}` : "") +
+        `\nالمحافظة: ${AR[customer.governorate] ?? customer.governorate}\nالعنوان: ${customer.address}` +
+        (customer.notes ? `\nملاحظات: ${customer.notes}` : "")
+      : "")
+  );
+}
+
 type Ctx = { lang: Lang; t: (s: string) => string; price: (n: number) => string; toggle: () => void; dir: "ltr" | "rtl" };
 const I18n = createContext<Ctx | null>(null);
 
