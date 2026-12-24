@@ -23,7 +23,9 @@ function Shop() {
   const { category } = Route.useSearch();
   const PRODUCTS = useProducts();
   const { t } = useI18n();
-  const list = category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS;
+  // Shown only when its own category filter is pressed, not in the mixed "All" view.
+  const ONLY_IN_CATEGORY = ["ps5-pad"];
+  const list = category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS.filter((p) => !ONLY_IN_CATEGORY.includes(p.id));
   const chip = (active: boolean) =>
     `rounded-full border px-5 py-2 font-display text-sm uppercase ${active ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary"}`;
   return (
