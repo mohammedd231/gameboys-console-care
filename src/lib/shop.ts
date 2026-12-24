@@ -90,6 +90,7 @@ export const SAMPLE_PRODUCTS: Product[] = [
   { id: "g-shifter", name: "Logitech Driving Force Shifter", category: "Accessories", price: 0, image: "/products/g-shifter.webp", active: false },
   { id: "ctrl-kit", name: "Controller Accessories Kit", category: "Accessories", price: 0, image: "/products/ctrl-kit.webp", active: false },
   { id: "ps-backpack", name: "PlayStation-Style Backpack", category: "Accessories", price: 0, image: "/products/ps-backpack.webp", active: false },
+  { id: "ps-plus-3m", name: "PlayStation Plus 3 Months Card (US / UAE / UK)", category: "Games", price: 0, image: "/products/ps-plus-3m.webp", tag: "Digital card" },
   { id: "fc27-ps5", name: "EA SPORTS FC 27 (PS5 Disc)", category: "Games", price: 3700, image: "/products/fc27-ps5.webp", tag: "New" },
   { id: "cod-mw-ps5", name: "Call of Duty: Modern Warfare (PS5 Disc)", category: "Games", price: 3750, image: "/products/cod-mw-ps5.webp" },
   { id: "rayman-ps5", name: "Rayman Legends Retold (PS5 Disc)", category: "Games", price: 3200, image: "/products/rayman-ps5.webp" },

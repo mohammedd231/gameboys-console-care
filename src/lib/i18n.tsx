@@ -81,7 +81,7 @@ const AR: Record<string, string> = {
   // product names (sample catalog)
   "PlayStation 5 Console (Disc)": "جهاز بلايستيشن 5 (بقارئ أسطوانات)", "PlayStation 5 Digital Edition": "بلايستيشن 5 النسخة الرقمية",
   "DualSense Wireless Controller": "ذراع تحكم DualSense لاسلكي", "PlayStation 4 Slim 1TB": "بلايستيشن 4 سليم 1 تيرا",
-  "PS5 Controller": "ذراع تحكم PS5", "PS4 Controller": "ذراع تحكم PS4", "DualShock 4 Controller": "ذراع تحكم DualShock 4", "Xbox Series X": "إكس بوكس سيريس إكس", "Xbox Series S": "إكس بوكس سيريس إس",
+  "PS5 Controller": "ذراع تحكم PS5", "PlayStation Plus 3 Months Card (US / UAE / UK)": "كارت بلايستيشن بلس 3 شهور (أمريكي / إماراتي / بريطاني)", "Digital card": "كارت رقمي", "PS4 Controller": "ذراع تحكم PS4", "DualShock 4 Controller": "ذراع تحكم DualShock 4", "Xbox Series X": "إكس بوكس سيريس إكس", "Xbox Series S": "إكس بوكس سيريس إس",
   "Xbox Wireless Controller": "ذراع تحكم إكس بوكس لاسلكي", "Gaming Headset": "سماعة ألعاب", "Dual Controller Charging Dock": "قاعدة شحن لذراعين",
   "HDMI 2.1 Cable": "كابل HDMI 2.1",
 };
