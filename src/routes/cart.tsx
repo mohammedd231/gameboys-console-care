@@ -27,21 +27,29 @@ function Cart() {
       </div>
     );
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-4xl uppercase">{t("Cart")}</h1>
       <div className="mt-6 divide-y rounded-xl border bg-card">
         {lines.map((l) => (
-          <div key={l.id} className="flex items-center gap-4 p-4">
-            <img src={productImage(l.product)} alt="" className="h-16 w-16 rounded-lg object-cover" />
-            <div className="flex-1">
-              <p className="font-medium">{t(l.product.name)}</p>
-              <p className="text-sm text-accent">{price(l.product.price)}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button aria-label={t("Less")} onClick={() => setQty(l.id, l.qty - 1)} className="rounded-md bg-secondary p-2"><Minus className="h-4 w-4" /></button>
-              <span className="w-6 text-center">{l.qty}</span>
-              <button aria-label={t("More")} onClick={() => setQty(l.id, l.qty + 1)} className="rounded-md bg-secondary p-2"><Plus className="h-4 w-4" /></button>
-              <button aria-label={t("Remove")} onClick={() => setQty(l.id, 0)} className="ms-2 p-2 text-muted-foreground hover:text-primary"><Trash2 className="h-4 w-4" /></button>
+          <div key={l.id} className="flex gap-4 p-4 md:gap-6 md:p-5">
+            <img src={productImage(l.product)} alt={t(l.product.name)} className="aspect-square w-28 shrink-0 rounded-xl object-cover sm:w-36 md:w-48" />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-display text-sm uppercase leading-tight sm:text-base md:text-xl">{t(l.product.name)}</p>
+                <button aria-label={t("Remove")} onClick={() => setQty(l.id, 0)} className="shrink-0 p-1 text-muted-foreground hover:text-primary"><Trash2 className="h-5 w-5" /></button>
+              </div>
+              <div className="mt-2 leading-tight">
+                {l.product.oldPrice && <span className="block text-xs text-muted-foreground line-through">{price(l.product.oldPrice)}</span>}
+                <span className={`font-display text-base md:text-xl ${l.product.oldPrice ? "text-primary" : "text-accent"}`}>{price(l.product.price)}</span>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                <div className="flex items-center gap-2">
+                  <button aria-label={t("Less")} onClick={() => setQty(l.id, l.qty - 1)} className="rounded-md bg-secondary p-2"><Minus className="h-4 w-4" /></button>
+                  <span className="w-6 text-center font-bold">{l.qty}</span>
+                  <button aria-label={t("More")} onClick={() => setQty(l.id, l.qty + 1)} className="rounded-md bg-secondary p-2"><Plus className="h-4 w-4" /></button>
+                </div>
+                {l.qty > 1 && <span className="text-sm text-muted-foreground">{price(l.qty * l.product.price)}</span>}
+              </div>
             </div>
           </div>
         ))}
