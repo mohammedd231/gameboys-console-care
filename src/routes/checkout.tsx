@@ -112,10 +112,10 @@ function Checkout() {
             <p className="flex justify-between"><span className="text-muted-foreground">{t("Shipping")}</span>{SHIPPING_FEE ? price(SHIPPING_FEE) : t("Not set yet")}</p>
             <p className="flex justify-between pt-2 font-display text-lg"><span>{t("Total")}</span><span className="text-primary">{price(total + SHIPPING_FEE)}</span></p>
           </div>
-          <button onClick={submit} className="btn mt-5 w-full bg-whatsapp py-4 text-white">
+          <p className="mt-5 rounded-lg border border-whatsapp/40 bg-whatsapp/10 px-3 py-2 text-center text-sm font-semibold">{t("Send your order on WhatsApp so we can proceed with the payment.")}</p>
+          <button onClick={submit} className="btn mt-3 w-full bg-whatsapp py-4 text-white">
             <MessageCircle className="h-5 w-5" /> {t("Send order on WhatsApp")}
           </button>
-          <p className="mt-3 text-center text-xs text-muted-foreground">{t("We confirm your order on WhatsApp. Pay cash on delivery.")}</p>
         </aside>
       </div>
     </div>

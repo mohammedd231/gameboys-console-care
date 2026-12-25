@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { productImage, displayName } from "@/lib/shop";
+import { productImageList, displayName, SALE_PERCENT } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/cart")({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function Cart() {
-  const { lines, total, setQty, clear } = useCart();
+  const { lines, total, clear } = useCart();
   const { t, price } = useI18n();
   if (!lines.length)
     return (
@@ -29,30 +30,9 @@ function Cart() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-4xl uppercase">{t("Cart")}</h1>
-      <div className="mt-6 divide-y rounded-xl border bg-card">
+      <div className="mt-6 space-y-5">
         {lines.map((l) => (
-          <div key={l.id} className="flex gap-4 p-4 md:gap-6 md:p-5">
-            <img src={productImage(l.product)} alt={t(l.product.name)} className="aspect-square w-28 shrink-0 rounded-xl object-cover sm:w-36 md:w-48" />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-display text-sm uppercase leading-tight sm:text-base md:text-xl">{t(displayName(l.product).title)}</p>
-                {displayName(l.product).sub && <p className="text-xs text-muted-foreground">{t(displayName(l.product).sub!)}</p>}
-                <button aria-label={t("Remove")} onClick={() => setQty(l.id, 0)} className="shrink-0 p-1 text-muted-foreground hover:text-primary"><Trash2 className="h-5 w-5" /></button>
-              </div>
-              <div className="mt-2 leading-tight">
-                {l.product.oldPrice && <span className="block text-xs text-muted-foreground line-through">{price(l.product.oldPrice)}</span>}
-                <span className={`font-display text-base md:text-xl ${l.product.oldPrice ? "text-primary" : "text-accent"}`}>{price(l.product.price)}</span>
-              </div>
-              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                <div className="flex items-center gap-2">
-                  <button aria-label={t("Less")} onClick={() => setQty(l.id, l.qty - 1)} className="rounded-md bg-secondary p-2"><Minus className="h-4 w-4" /></button>
-                  <span className="w-6 text-center font-bold">{l.qty}</span>
-                  <button aria-label={t("More")} onClick={() => setQty(l.id, l.qty + 1)} className="rounded-md bg-secondary p-2"><Plus className="h-4 w-4" /></button>
-                </div>
-                {l.qty > 1 && <span className="text-sm text-muted-foreground">{price(l.qty * l.product.price)}</span>}
-              </div>
-            </div>
-          </div>
+          <CartItem key={l.id} l={l} />
         ))}
       </div>
       <div className="mt-6 flex items-center justify-between">
@@ -62,6 +42,57 @@ function Cart() {
       <Link to="/checkout" className="btn mt-6 w-full bg-primary py-4 text-primary-foreground">
         {t("Proceed")}
       </Link>
+    </div>
+  );
+}
+
+function CartItem({ l }: { l: ReturnType<typeof useCart>["lines"][number] }) {
+  const { setQty } = useCart();
+  const { t, price } = useI18n();
+  const p = l.product;
+  const imgs = productImageList(p);
+  const [idx, setIdx] = useState(0);
+  const dn = displayName(p);
+  return (
+    <div className="grid gap-4 rounded-2xl border bg-card p-4 md:grid-cols-[1.1fr_1fr] md:gap-7 md:p-6">
+      <div>
+        <div className="aspect-square overflow-hidden rounded-xl bg-muted">
+          <img src={imgs[Math.min(idx, imgs.length - 1)]} alt={t(p.name)} className="h-full w-full object-cover" />
+        </div>
+        {imgs.length > 1 && (
+          <div className="mt-3 flex gap-2">
+            {imgs.map((src, i) => (
+              <button key={i} onClick={() => setIdx(i)} aria-label={`${t(p.name)} ${i + 1}`} className={`h-16 w-16 overflow-hidden rounded-lg border-2 md:h-[4.6rem] md:w-[4.6rem] ${i === idx ? "border-primary" : "border-border opacity-70 hover:opacity-100"}`}>
+                <img src={src} alt="" className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col">
+        {p.oldPrice ? (
+          <span className="inline-block self-start rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">-{SALE_PERCENT}% {t("New Year Sale")}</span>
+        ) : (
+          p.tag && <span className="inline-block self-start rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground">{t(p.tag)}</span>
+        )}
+        <h2 className="mt-3 font-display text-xl uppercase leading-tight md:text-3xl">{t(dn.title)}</h2>
+        {dn.sub && <p className="mt-1 text-sm text-muted-foreground">{t(dn.sub)}</p>}
+        <div className="mt-3">
+          {p.oldPrice && <span className="block text-muted-foreground line-through">{price(p.oldPrice)}</span>}
+          <span className={`font-display text-2xl md:text-3xl ${p.oldPrice ? "text-primary" : "text-accent"}`}>{price(p.price)}</span>
+        </div>
+        <div className="mt-5 flex items-center gap-3">
+          <div className="flex items-center gap-3 rounded-lg bg-secondary px-3 py-2 font-bold">
+            <button aria-label={t("Less")} onClick={() => setQty(l.id, l.qty - 1)} className="px-1">−</button>
+            <span className="w-5 text-center">{l.qty}</span>
+            <button aria-label={t("More")} onClick={() => setQty(l.id, l.qty + 1)} className="px-1">+</button>
+          </div>
+          <button onClick={() => setQty(l.id, 0)} className="btn flex-1 border border-border bg-transparent py-3 text-muted-foreground hover:text-primary">
+            <Trash2 className="h-4 w-4" /> {t("Remove")}
+          </button>
+        </div>
+        {l.qty > 1 && <p className="mt-4 text-sm text-muted-foreground">{l.qty} × {price(p.price)} = <span className="font-bold text-foreground">{price(l.qty * p.price)}</span></p>}
+      </div>
     </div>
   );
 }
