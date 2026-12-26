@@ -148,7 +148,7 @@ export function Footer() {
         <div className="text-sm">
           <p className="font-display uppercase">{t("Order on WhatsApp")}</p>
           <a href={whatsappLink("Hello GameBoys!")} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-whatsapp">
-            <MessageCircle className="h-4 w-4" /> <span dir="ltr">+90 534 916 9555</span>
+            <MessageCircle className="h-4 w-4" /> <span dir="ltr">+20 106 511 8434</span>
           </a>
         </div>
       </div>

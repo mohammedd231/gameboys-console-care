@@ -19,7 +19,7 @@ function Contact() {
   const { t } = useI18n();
   const items = [
     { icon: MapPin, t: "Address", d: "Roxy, Cairo (full address coming soon)" },
-    { icon: Phone, t: "Phone", d: "+90 534 916 9555" },
+    { icon: Phone, t: "Phone", d: "+20 106 511 8434" },
   ];
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 text-center">

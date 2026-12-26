@@ -6,7 +6,7 @@ import controller from "@/assets/controller.jpg";
 import accessories from "@/assets/accessories.jpg";
 import repair from "@/assets/repair.jpg";
 
-export const WHATSAPP_NUMBER = "905349169555";
+export const WHATSAPP_NUMBER = "201065118434";
 export const CURRENCY = "EGP";
 
 // Flat shipping fee in EGP. Set to the real courier price (0 = free shipping).
